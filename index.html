@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muebles La Viruta</title>
+<meta name="description" content="Clósets, cocinas y bibliotecas a la medida en Bogotá. Arme su mueble en 3D, cambie las medidas y pida la cotización por WhatsApp.">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d9a56a'/%3E%3Cpath d='M7 7h8v18H7zM17 7h8v18h-8z' fill='%2308090d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090d;--up:#12141a;--ink:#f4f4f0;--soft:#b0b3bb;--line:#f4f4f038;--oak:#d9a56a;--out:cubic-bezier(.23,1,.32,1);--pad:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-color:#4a4d57 var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--oak);color:#120a02}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.7vw,6rem)}h2{font-size:clamp(1.9rem,4.4vw,4.2rem)}
+h3{font-size:22px;font-weight:700;font-stretch:112%;letter-spacing:-.01em;line-height:1.2}
+h1 span{display:block}
+@supports(-webkit-text-stroke:1px #fff){h1 .o{color:transparent;-webkit-text-stroke:1.6px var(--ink)}}
+p{max-width:58ch}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--oak);outline-offset:4px}
+.demo{position:relative;z-index:3;background:#000;color:var(--soft);font-size:14px;padding:7px var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#0a0b0f;font:700 17px Archivo,sans-serif;font-stretch:108%;text-decoration:none;cursor:pointer;transition:transform 140ms var(--out),background-color 160ms ease}
+.btn.g{background:#08090d80;color:var(--ink)}
+.btn:active,.seg button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--oak);border-color:var(--oak);color:#120a02}nav a:hover{color:var(--oak)}}
+.film{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#08090d url(poster.jpg) 60% 50%/cover}
+.stage.on{background:var(--bg)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+.over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.over a,.over button,.over input,.over form{pointer-events:auto}
+.scene{min-height:100vh;min-height:100svh;padding:0 var(--pad);display:flex;flex-direction:column}
+nav{display:flex;gap:4px 30px;align-items:center;padding:22px 0;font-weight:600;font-size:16px}
+nav b{margin-right:auto;font-weight:900;font-stretch:125%;letter-spacing:-.02em;font-size:19px}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;transition:color 160ms ease}
+nav a:last-child{border:1px solid var(--ink);border-radius:3px;padding:0 18px}
+.hero{margin:auto 0;padding-bottom:7vh;display:grid;gap:30px;justify-items:start}
+.hero p{font-size:19px;max-width:34ch;color:#dcdde0;text-shadow:0 1px 12px #000}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#armar{justify-content:center;align-items:flex-end}
+form{width:min(430px,100%);background:#0c0e13eb;border:1px solid var(--line);border-radius:6px;padding:26px;display:grid;gap:18px}
+form h2{font-size:30px}
+fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:16px;padding:0;margin-bottom:8px;display:flex;justify-content:space-between}
+output{font-variant-numeric:tabular-nums;color:var(--oak)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1 1 auto;border:1px solid #f4f4f05c;background:none;color:var(--ink);border-radius:3px;min-height:44px;padding:0 8px;font:600 15px Archivo,sans-serif;cursor:pointer;transition:transform 140ms var(--out),background-color 160ms ease,color 160ms ease}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0a0b0f}
+.seg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #8888}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:2px;background:#f4f4f080}input::-moz-range-track{height:2px;background:#f4f4f080}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--oak);border:4px solid #0c0e13;box-shadow:0 0 0 1px var(--oak)}
+input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--oak);border:4px solid #0c0e13}
+input[type=text]{width:100%;min-height:50px;background:#08090d;color:var(--ink);border:1px solid #f4f4f070;border-radius:3px;padding:0 14px;font:16px Archivo,sans-serif;caret-color:var(--oak)}
+.hint{font-size:14px;color:var(--soft)}
+.band{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1360px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 7vw;align-items:center}
+.two>div{display:grid;gap:24px;justify-items:start}.two p,.soft{color:var(--soft)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+#cotizar .phone{display:block;width:100%;max-width:440px;justify-self:center;background:#0b141a;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -20px #000}
+.phone header{background:#1f2c34;padding:16px 20px;font-weight:700}
+.phone pre{font:16px/1.5 Archivo,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:44px 16px 18px 44px;background:#005c4b;color:#fff;border-radius:12px 12px 2px 12px;padding:14px 16px}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--up);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--out)}
+.shot span{position:absolute;inset:auto 0 0;padding:90px var(--pad) 30px;background:linear-gradient(#08090d00,#08090de6);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.shot b{font-size:clamp(24px,3vw,42px);font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.shot u{font-weight:600;text-underline-offset:.3em}
+@media(hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.03)}}
+.works{display:grid;grid-template-columns:3fr 2fr;gap:6px}.works .shot:first-child{grid-column:1/-1;height:min(78vh,56vw)}.works .shot{height:min(62vh,48vw)}.works .shot:not(:first-child) span{padding-inline:28px}
+.mat{margin-top:56px}.mat div{display:grid;grid-template-columns:minmax(120px,1.3fr) 1fr 1.6fr;gap:20px 5vw;align-items:center;border-top:1px solid var(--line);padding:22px 0}
+.mat canvas{position:static;height:112px;border-radius:3px;cursor:auto}
+.oak{background:var(--oak);color:#170d03}
+.oak ol{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.oak li{border-top:2px solid #170d03;padding-top:16px}.oak li p{margin-top:8px;color:#3a2308}
+details{border-top:1px solid var(--line);width:100%}details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:19px;padding:20px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}
+summary svg{width:20px;flex:none;transition:transform 200ms var(--out)}details[open] summary svg{transform:rotate(45deg)}details p{padding-bottom:22px}
+footer{border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:end}footer p{color:var(--soft);margin-top:12px}
+@media(max-width:820px){
+ nav a:not(:last-child){display:none}.hero{margin:0;padding:8px 0 0;gap:18px;flex:1;grid-template-rows:auto auto 1fr}.hero .row{align-self:end;padding-bottom:86px;width:100%}.hero .btn{flex:1 1 auto;padding:0 14px;font-size:16px}.hero p{font-size:17px}
+ #armar{justify-content:flex-end;padding:0 10px 10px}form{width:100%;padding:16px;gap:10px}form h2,form .hint{display:none}legend,label{margin-bottom:4px;font-size:15px}.seg button{padding:0 4px;font-size:14px}input[type=range]{height:32px}
+ .two,.oak ol,.works{grid-template-columns:minmax(0,1fr)}.works .shot,.works .shot:first-child{height:auto;aspect-ratio:4/3}.shot span{padding:60px 20px 20px!important}
+ .mat div{grid-template-columns:96px 1fr;gap:8px 20px}.mat canvas{grid-row:span 2;height:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:1ms!important}}
+</style></head><body>
+<div class="demo">Página de muestra. El taller, sus datos y sus muebles son inventados.</div>
+<main>
+<div class="film" id="film">
+<div class="stage" id="stage"><canvas id="c" role="img" aria-label="Mueble en tres dimensiones con las medidas elegidas"></canvas></div>
+<div class="over">
+<section class="scene">
+<nav><b>La Viruta</b><a href="#trabajos">Muebles</a><a href="#materiales">Materiales</a><a href="#proceso">Proceso</a><a href="#cotizar">Cotizar</a></nav>
+<div class="hero"><h1><span>A la medida</span><span class="o">de su pared.</span></h1><p>Clósets, cocinas y bibliotecas hechos en nuestro taller de Bogotá.</p><div class="row"><a class="btn" href="#armar">Armar mi mueble</a><a class="btn g" href="#trabajos">Ver muebles</a></div></div>
+</section>
+<section class="scene" id="armar"><form id="f">
+<h2>Ármelo aquí</h2>
+<fieldset><legend>Mueble</legend><div class="seg" id="tipo"></div></fieldset>
+<div><label for="w"><span>Ancho</span><output id="wo"></output></label><input type="range" id="w" min="120" max="340" step="5"></div>
+<div><label for="h"><span>Alto</span><output id="ho"></output></label><input type="range" id="h" min="200" max="260" step="5"></div>
+<fieldset><legend>Acabado</legend><div class="seg" id="fin"></div></fieldset>
+<fieldset><legend>Puertas</legend><div class="seg" id="open"></div></fieldset>
+<a class="btn" href="#cotizar">Pedir este mueble</a>
+<p class="hint">Arrastre el mueble para girarlo.</p>
+</form></section>
+</div></div>
+<section class="band" id="cotizar"><div class="in two">
+<div><h2>Su pedido ya está escrito</h2><p>Nos llega el mueble con sus medidas y le damos un primer precio. La medida final la tomamos nosotros en su casa.</p>
+<div class="fields"><div><label for="nom">Su nombre</label><input type="text" id="nom" autocomplete="given-name" maxlength="40"></div><div><label for="bar">Su barrio</label><input type="text" id="bar" maxlength="40"></div></div>
+<button class="btn" id="send" type="button">Enviar por WhatsApp</button><p id="msg" role="status"></p></div>
+<div class="phone"><header>La Viruta</header><pre id="txt"></pre></div>
+</div></section>
+<section id="trabajos" class="works">
+<button class="shot" data-p="cocina,320,230,nogal,0" type="button"><img src="cocina.jpg" alt="Cocina integral en nogal con mesón oscuro" width="1600" height="900" loading="lazy"><span><b>Cocina integral</b><u>Armar una así</u></span></button>
+<button class="shot" data-p="biblioteca,300,240,grafito,1" type="button"><img src="biblioteca.jpg" alt="Biblioteca grafito de piso a techo con libros" width="1200" height="800" loading="lazy"><span><b>Biblioteca</b><u>Armar una así</u></span></button>
+<button class="shot" data-p="closet,240,240,blanco,1" type="button"><img src="closet.jpg" alt="Clóset blanco abierto con luz interior" width="1200" height="800" loading="lazy"><span><b>Clóset blanco</b><u>Armar uno así</u></span></button>
+</section>
+<section class="band" id="materiales"><div class="in"><h2>El material depende de dónde va el mueble</h2><div class="mat">
+<div><canvas data-t="grafito" aria-hidden="true"></canvas><h3>Melamina</h3><p class="soft">Viene con el color de fábrica y se limpia con un trapo húmedo. Va bien en clósets, bibliotecas y escritorios.</p></div>
+<div><canvas data-t="roble" aria-hidden="true"></canvas><h3>MDF resistente a la humedad</h3><p class="soft">Lo usamos en muebles de cocina y baño, con enchape o pintura y los bordes bien sellados.</p></div>
+<div><canvas data-t="nogal" aria-hidden="true"></canvas><h3>Madera maciza</h3><p class="soft">Se puede lijar y volver a barnizar con los años. La recomendamos para mesas, puertas y piezas que reciben golpes.</p></div>
+</div></div></section>
+<section class="band oak" id="proceso"><div class="in"><h2>Del dibujo a la instalación</h2><ol>
+<li><h3>Usted manda medidas</h3><p>Con el mueble que armó aquí o una foto de la pared.</p></li>
+<li><h3>Vamos a medir</h3><p>Revisamos niveles, enchufes y tubos antes de cortar.</p></li>
+<li><h3>Aprueba el plano</h3><p>Precio, materiales y fecha quedan por escrito.</p></li>
+<li><h3>Instalamos</h3><p>Dejamos las puertas ajustadas y el sitio limpio.</p></li></ol></div></section>
+<section class="band"><div class="in two" style="align-items:start"><h2>Antes de pedir</h2><div style="gap:0" id="faq">
+<details open><summary>¿A qué barrios van?</summary><p>A toda Bogotá. Para Soacha, Chía y Cota acordamos el transporte en la cotización.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>La mitad para comprar el material y la otra mitad cuando el mueble está instalado.</p></details>
+<details><summary>¿Reparan muebles que ya tengo?</summary><p>Sí. Cambiamos bisagras, rieles, puertas y entrepaños. Mándenos una foto del daño.</p></details>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><div><h2>La Viruta</h2><p>Barrio 12 de Octubre, Bogotá. Lunes a sábado, de 8 a. m. a 5 p. m.</p><p>WhatsApp: 300 555 0148</p></div><a class="btn" href="#armar">Armar mi mueble</a></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+// Para un cliente real: ponga su celular con 57 delante y el botón abre WhatsApp.
+const TEL='';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F={roble:['Roble','#c99a63'],nogal:['Nogal','#6e4630'],blanco:['Blanco','#e9e7e1'],grafito:['Grafito','#3a3f47']};
+const T={closet:'Clóset',biblioteca:'Biblioteca',cocina:'Cocina'},O={0:'Cerradas',1:'Abiertas'};
+let s={tipo:'closet',w:260,h:240,fin:'roble',open:1,nom:'',bar:''},view=null;
+const text=()=>`Hola${s.nom?', soy '+s.nom:''}. Quiero cotizar este mueble:\n\n${T[s.tipo]}\nAncho: ${s.w} cm\nAlto: ${s.h} cm\nAcabado: ${F[s.fin][0].toLowerCase()}${s.bar?'\nBarrio: '+s.bar:''}\n\n¿Cuándo pueden venir a medir?`;
+const seg=(id,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}">${Array.isArray(v)?`<i style="background:${v[1]}"></i>${v[0]}`:v}</button>`).join('');
+function show(rebuild=true){for(const k of['w','h']){$(k).value=s[k];$(k+'o').textContent=s[k]+' cm'}for(const k of['nom','bar'])if($(k).value!==s[k])$(k).value=s[k];
+ $('txt').textContent=text();for(const id of['tipo','fin','open'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===String(s[id]));if(rebuild)view?.build()}
+seg('tipo',T);seg('fin',F);seg('open',O);
+for(const id of['tipo','fin','open'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s[id]=id==='open'?+b.dataset.k:b.dataset.k;show(id!=='open');view?.wake()});
+for(const id of['w','h'])$(id).addEventListener('input',e=>{s[id]=+e.target.value;show()});
+for(const id of['nom','bar'])$(id).addEventListener('input',e=>{s[id]=e.target.value;show(false)});
+$('f').addEventListener('submit',e=>e.preventDefault());
+for(const b of document.querySelectorAll('.shot'))b.addEventListener('click',()=>{const[t,w,h,f,o]=b.dataset.p.split(',');Object.assign(s,{tipo:t,w:+w,h:+h,fin:f,open:+o});show();$('armar').scrollIntoView()});
+$('send').addEventListener('click',()=>{if(TEL)location.href='https://wa.me/'+TEL+'?text='+encodeURIComponent(text());else $('msg').textContent='Esto es una muestra y no envía nada. En la página de su taller, este botón abre WhatsApp con el mensaje listo para su número.'});
+for(const q of document.querySelectorAll('summary'))q.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg>');
+// Veta dibujada una vez por acabado
+const rnd=(n=>()=>(n=n*16807%2147483647)/2147483647)(77);
+function grain(k,W=512,H=1024){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle=F[k][1];g.fillRect(0,0,W,H);
+ if(k==='roble'||k==='nogal'){const dark=k==='nogal'?'30,14,6':'110,66,26',lite=k==='nogal'?'176,120,84':'240,204,150';
+  for(let i=0;i<14;i++){const x=rnd()*W,w=30+rnd()*90,q=g.createLinearGradient(x-w,0,x+w,0),t=rnd()<.5?dark:lite;q.addColorStop(0,`rgba(${t},0)`);q.addColorStop(.5,`rgba(${t},.2)`);q.addColorStop(1,`rgba(${t},0)`);g.fillStyle=q;g.fillRect(x-w,0,2*w,H)}
+  for(let i=0;i<230;i++){const x=rnd()*W,a=3+rnd()*9,p=rnd()*6;g.strokeStyle=`rgba(${rnd()<.7?dark:lite},${.08+rnd()*.24})`;g.lineWidth=.5+rnd()*1.5;g.beginPath();for(let y=0;y<=H;y+=32){const X=x+Math.sin(y/H*6.283+p)*a+Math.sin(y/H*12.566+p*2)*a*.3;y?g.lineTo(X,y):g.moveTo(X,y)}g.stroke()}
+  for(let i=0;i<1500;i++){g.fillStyle=`rgba(${dark},${rnd()*.3})`;g.fillRect(rnd()*W,rnd()*H,1,4+rnd()*16)}}
+ return c}
+for(const c of document.querySelectorAll('.mat canvas')){c.width=640;c.height=160;const g=c.getContext('2d');g.translate(0,160);g.rotate(-Math.PI/2);g.drawImage(grain(c.dataset.t),0,0,320,640)}
+function make3d(){
+ const V=THREE,L=c=>new V.Color(c).convertSRGBToLinear(),cv=$('c'),stage=$('stage'),film=$('film'),r=new V.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+ r.outputEncoding=V.sRGBEncoding;r.toneMapping=V.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;r.shadowMap.type=V.PCFSoftShadowMap;
+ const S=new V.Scene();S.background=L('#08090d');S.fog=new V.Fog(L('#08090d'),7,15);
+ const cam=new V.PerspectiveCamera(30,1,.1,40);
+ // Reflejos de estudio
+ {const e=new V.Scene(),p=(x,y,z,w,h,i)=>{const m=new V.Mesh(new V.PlaneGeometry(w,h),new V.MeshBasicMaterial({color:new V.Color(i,i,i*1.05),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+  e.background=new V.Color('#050608');p(-5,3,3,2,6,4);p(5,4,2,.6,7,7);p(0,6,0,6,1,3);const g=new V.PMREMGenerator(r);S.environment=g.fromScene(e,.04).texture}
+ const key=new V.SpotLight('#ffe2c0',2.35,14,.62,.75,1.1);key.position.set(-3.1,4.3,4.4);key.target.position.set(.1,.9,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.015;key.shadow.radius=5;S.add(key,key.target);
+ const rim=new V.SpotLight('#a9c4ff',1.7,12,.7,.9,1.2);rim.position.set(4.4,3,2.2);rim.target.position.set(0,1.2,0);S.add(rim,rim.target,new V.AmbientLight('#8fa0c0',.1));
+ const wall=new V.Mesh(new V.PlaneGeometry(30,12),new V.MeshStandardMaterial({color:L('#2b2f38'),roughness:.92,envMapIntensity:.25}));wall.position.set(0,6,-.01);wall.receiveShadow=true;S.add(wall);
+ const floor=new V.Mesh(new V.PlaneGeometry(30,16),new V.MeshStandardMaterial({color:L('#15171d'),roughness:.42,metalness:.1,transparent:true,opacity:.86,envMapIntensity:.35}));floor.rotation.x=-Math.PI/2;floor.position.z=8;floor.receiveShadow=true;S.add(floor);
+ // Línea de luz diagonal en la pared
+ const tube=new V.Mesh(new V.BoxGeometry(5.4,.028,.028),new V.MeshBasicMaterial({color:'#fff6e8',toneMapped:false}));tube.position.set(2.3,2.98,.05);tube.rotation.z=.16;S.add(tube);
+ const tl=new V.PointLight('#fff0dc',.55,4.5,1.6);tl.position.set(1.7,2.9,.5);S.add(tl);
+ const tex={};for(const k in F){const t=new V.CanvasTexture(grain(k));t.wrapS=t.wrapT=V.RepeatWrapping;t.encoding=V.sRGBEncoding;t.anisotropy=8;tex[k]=t}
+ const wood=k=>/roble|nogal/.test(k),M={};for(const k in F)M[k]=new V.MeshStandardMaterial(wood(k)?{map:tex[k],bumpMap:tex[k],bumpScale:.0025,roughness:.5,envMapIntensity:.55}:{color:L(F[k][1]),roughness:.38,envMapIntensity:.6});
+ const P=(c,ro=.8,me=0,x={})=>new V.MeshStandardMaterial({color:L(c),roughness:ro,metalness:me,envMapIntensity:me?1.3:.4,...x});
+ const brass=P('#d8b27a',.28,1),steel=P('#c9ced6',.25,1),stone=P('#17191d',.22,.1),dark=P('#0b0c0f',.8),tile=P('#cfd2cf',.3),led=new V.MeshBasicMaterial({color:L('#ffdca8'),toneMapped:false});
+ const cloth=['#d8cdbb','#23303f','#8d3b26','#eceae4','#4b4f45','#b98a4e','#15171b','#6d7f8c'].map(c=>P(c,.95));
+ const real=new V.Group(),mir=new V.Group();mir.scale.y=-1;S.add(real,mir);
+ let doors=[],lamps=[],geos=[],ang=0,G;const bulbs=[0,1,2,3].map(()=>{const l=new V.PointLight('#ffc98a',0,2.6,1.7);S.add(l);return l});
+ const geo=g=>(geos.push(g),g);
+ function box(w,h,d,x,y,z,m,par=G,n=0){const g=geo(new V.BoxGeometry(w,h,d)),u=g.attributes.uv,o=(n*.37)%1,turn=w>h&&w>d;
+  for(let i=0;i<24;i++){const f=i>>2,a=f<2?d:w,b=(f==2||f==3)?d:h,U=u.getX(i)*a/.75,Z=u.getY(i)*b/1.5;turn?u.setXY(i,u.getY(i)*b/.75+o,u.getX(i)*a/1.5+o):u.setXY(i,U+o,Z+o*.7)}
+  const k=new V.Mesh(g,m);k.position.set(x,y,z);k.castShadow=k.receiveShadow=G===par||G!==mir;par.add(k);return k}
+ function door(x,y,w,h,z,m,left,n,max=1.75){const p=new V.Group();p.position.set(left?x:x+w,y,z);G.add(p);box(w-.004,h-.004,.02,left?w/2:-w/2,h/2,.01,m,p,n);
+  const H=box(.012,Math.min(.34,h*.4),.014,left?w-.045:-w+.045,h/2,.04,brass,p);H.material=brass;p.userData={dir:left?-1:1,max};doors.push(p)}
+ const coat=(()=>{const q=new V.Shape();q.moveTo(-.03,.02);q.quadraticCurveTo(0,.045,.03,.02);q.lineTo(.19,-.05);q.quadraticCurveTo(.235,-.08,.235,-.2);q.lineTo(.225,-1);q.lineTo(-.225,-1);q.lineTo(-.235,-.2);q.quadraticCurveTo(-.235,-.08,-.19,-.05);q.closePath();return new V.ExtrudeGeometry(q,{depth:.022,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:8})})();
+ function furniture(g){G=g;const w=s.w/100,h=s.h/100,m=M[s.fin],t=.022,D=s.tipo==='closet'?.6:s.tipo==='biblioteca'?.36:.6,x0=-w/2;
+  let q=5;const R=()=>(q=(q*73+41)%997)/997;
+  if(s.tipo==='cocina'){const n=Math.max(2,Math.round(w/.6)),u=w/n,B=.86,U=h-1.46,ud=.36;
+   box(w,.09,D-.07,0,.045,(D-.07)/2,dark);box(w,B-.09,D-.02,0,.09+(B-.09)/2,(D-.02)/2,m);
+   box(w+.03,.035,D+.03,0,B+.018,(D+.03)/2,stone);box(w,h-U-B-.035,.012,0,B+.035+(h-U-B-.035)/2,.008,stone);
+   box(w,t,ud,0,h-U+t/2,ud/2,m);box(w,t,ud,0,h-t/2,ud/2,m);box(w,U,.012,0,h-U/2,.01,m);box(w-.06,.01,.02,0,h-U-.006,ud-.05,led);
+   for(let i=0;i<=n;i++)box(t,U,ud,x0+Math.min(w-t/2,Math.max(t/2,i*u)),h-U/2,ud/2,m,G,i);
+   for(let i=0;i<n;i++){const x=x0+i*u;box(u-t,.018,ud-.03,x+u/2,h-U/2,ud/2,m);
+    for(let k=0;k<4;k++){const c=new V.Mesh(geo(new V.CylinderGeometry(.036,.028,.09,20)),[tile,cloth[2],cloth[5],tile][(k+i)%4]);c.position.set(x+.1+k*.11,h-U+t+.045,ud*.55);G.add(c)}
+    door(x,h-U,u,U,ud,m,i%2===0,i,1.45);
+    if(i===1)for(let k=0;k<3;k++){const H=(B-.1)/3;box(u-.006,H-.006,.02,x+u/2,.095+H*(k+.5),D-.01,m,G,k+4);box(.16,.012,.014,x+u/2,.095+H*(k+.5)+.06,D+.012,brass)}
+    else{box(u-.006,B-.1,.02,x+u/2,.095+(B-.1)/2,D-.01,m,G,i+2);box(.012,.3,.014,x+(i%2?.05:u-.05),B-.24,D+.012,brass)}}
+   const sx=w*.2,a=new V.Mesh(geo(new V.TorusGeometry(.075,.011,12,28,Math.PI)),steel);a.position.set(sx,B+.3,.2);a.rotation.y=Math.PI/2;G.add(a);box(.022,.27,.022,sx,B+.165,.125,steel);box(.022,.05,.022,sx,B+.28,.275,steel);
+   const pot=new V.Mesh(geo(new V.CylinderGeometry(.12,.115,.14,36)),cloth[2]);pot.position.set(-w*.24,B+.105,.33);pot.castShadow=true;G.add(pot);const lid=new V.Mesh(geo(new V.SphereGeometry(.122,32,8,0,6.3,0,1.57)),cloth[2]);lid.scale.y=.25;lid.position.set(-w*.24,B+.176,.33);G.add(lid);
+   return{n:Math.min(4,n),y:h-U-.12,z:.28,k:.7,always:1}}
+  const n=Math.max(2,Math.round(w/(s.tipo==='closet'?.64:.5))),u=w/n;
+  box(w,h,.012,0,h/2,.012,m,G,3);box(w,.08,D-.03,0,.04,(D-.03)/2,m);box(w,t,D,0,h-t/2,D/2,m,G,2);box(w,t,D,0,.08+t/2,D/2,m,G,1);
+  for(let i=0;i<=n;i++)box(t,h-.08,D,x0+Math.min(w-t/2,Math.max(t/2,i*u)),(h+.08)/2,D/2,m,G,i);
+  for(let i=0;i<n;i++){const x=x0+i*u+u/2,W=u-t,y0=.1;
+   box(W-.04,.008,.012,x,h-t-.006,D-.05,led);
+   if(s.tipo==='biblioteca'){const low=.62,k=Math.round((h-low)/.33),H=(h-low-t)/k;box(W,t,D-.02,x,low,D/2,m,G,i);
+    for(let j=0;j<k;j++){const y=low+j*H+t/2;if(j)box(W,t,D-.03,x,low+j*H,D/2,m,G,j+i);
+     if((i*3+j*2+1)%5===0){const Q=[[0,0],[.055,0],[.075,.06],[.05,.14],[.022,.17],[.026,.2]].map(p=>new V.Vector2(...p)),v=new V.Mesh(geo(new V.LatheGeometry(Q,28)),cloth[(i+j)%2?3:5]);v.material.side=2;v.position.set(x,y,D*.5);v.castShadow=true;G.add(v)}
+     else{let p=x-W/2+.012;const end=x-W/2+W*(.6+R()*.36);while(p<end-.05){const bw=.018+R()*.026,bh=.18+R()*(H-.24),bd=.15+R()*.05;box(bw,bh,bd,p+bw/2,y+bh/2,D-.09-bd/2,cloth[Math.floor(R()*8)]);p+=bw+.0015}}}
+    box(W,t,D-.04,x,.36,D/2,m);door(x0+i*u,.09,u,low-.09,D,m,i%2===0,i,1.3)}
+   else{const top=h-.38;box(W,t,D-.03,x,top,D/2,m,G,i);
+    box(W*.72,.2,.34,x,top+.115,D*.45,cloth[i%2?0:4]);
+    if(i%3===1){for(let j=0;j<3;j++){const H=.24;box(W-.006,H-.008,.02,x,y0+.02+H*(j+.5),D-.05,m,G,j+5);box(.14,.012,.014,x,y0+.02+H*(j+.5)+.05,D-.03,brass)}
+     box(W,t,D-.03,x,y0+.75,D/2,m);const k=3,H=(top-y0-.75)/k;for(let j=0;j<k;j++){const y=y0+.75+j*H;if(j)box(W,t,D-.05,x,y,D/2,m,G,j);for(let z=0;z<3+(j%2);z++)box(W*.66-(z%2)*.02,.05,.32,x+(R()-.5)*.03,y+.04+z*.053,D*.55,cloth[Math.floor(R()*8)])}}
+    else{const rod=new V.Mesh(geo(new V.CylinderGeometry(.012,.012,W,16)),brass);rod.rotation.z=Math.PI/2;rod.position.set(x,top-.09,D*.5);G.add(rod);
+     const long=(top-.2-y0-.2);for(let p=-W/2+.05,z=0;p<W/2-.06;z++,p+=.052+R()*.012){const c=new V.Mesh(coat,cloth[Math.floor(R()*8)]);c.scale.y=Math.min(long,.72+R()*.42);c.rotation.y=Math.PI/2+(R()-.5)*.14;c.position.set(x+p,top-.13,D*.5);c.castShadow=c.receiveShadow=true;G.add(c)}
+     for(let k=0;k<2;k++)box(W*.38,.12,.3,x+(k-.5)*W*.46,y0+.085,D*.5,cloth[k?5:6])}
+    door(x0+i*u,.09,u,h-.1,D,m,i%2===0,i,i===0||i===n-1?1.95:1.62)}}
+  return{n:Math.min(4,n),y:h-.5,z:D-.02,k:.8,always:s.tipo==='biblioteca'}}
+ let info;
+ function build(){for(const g of geos)g.dispose();geos=[];doors=[];for(const p of[real,mir])p.clear();info=furniture(real);furniture(mir);mir.traverse(o=>{o.castShadow=o.receiveShadow=false});
+  bulbs.forEach((b,i)=>{const w=s.w/100,on=i<info.n;b.visible=on;b.position.set(-w/2+w*(i+.5)/info.n,info.y,info.z)});wake()}
+ let W=1,H=1,yaw=0,yawT=0,px=0,pxT=0,run=0,seen=true,last=0;
+ const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
+ const forced=()=>null;
+ function frame(now){run=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;const k=1-Math.exp(-dt*4.2);
+  const goal=s.open;ang=calm?goal:mix(ang,goal,1-Math.exp(-dt*2.6));if(Math.abs(goal-ang)<.002)ang=goal;
+  yaw=calm?yawT:mix(yaw,yawT,k);px=mix(px,pxT,k);
+  for(const d of doors)d.rotation.y=d.userData.dir*d.userData.max*ang;
+  for(const b of bulbs)b.intensity=info.k*(info.always?1:ang);
+  const f=forced(),w=s.w/100,h=s.h/100,thin=W<=820,prog=f?0:ease(cl(-film.getBoundingClientRect().top/Math.max(1,film.offsetHeight-H)));
+  const tan=Math.tan(cam.fov*Math.PI/360),as=W/H,fw=f?f.fw:thin?mix(.86,.84,prog):mix(.47,.54,prog),fh=f?f.fh:thin?mix(.46,H<790?.26:.36,prog):mix(.74,.7,prog);
+  const dist=Math.max((w+.5)/(2*tan*as*fw),h/(2*tan*fh))+.5,a=(f?f.a:mix(-.42,-.12,prog))+yaw+px*.05,cy=mix(1.0,1.35,prog);
+  S.fog.near=dist+1;S.fog.far=dist+8;cam.position.set(Math.sin(a)*dist,cy,Math.cos(a)*dist);cam.lookAt(0,h*.5,.2);cam.aspect=as;
+  const ox=f?f.x:thin?0:mix(.225,-.17,prog),oy=f?f.y:thin?mix(.1,H<790?-.335:-.28,prog):mix(.03,.02,prog);
+  cam.setViewOffset(W,H,-ox*W,-oy*H,W,H);r.render(S,cam);
+  if(Math.abs(yaw-yawT)>.001||Math.abs(px-pxT)>.002||ang!==goal)wake()}
+ function wake(){if(!run&&seen)run=requestAnimationFrame(t=>{if(t-last>200)last=t-16;frame(t)})}
+ const size=()=>{W=stage.clientWidth;H=stage.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,W<821?2:1.75));r.setSize(W,H,false);wake()};
+ const ro=new ResizeObserver(size);ro.observe(stage);const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()});io.observe(stage);
+ addEventListener('scroll',wake,{passive:true});
+ let grab=null;cv.addEventListener('pointerdown',e=>{if(grab)return;grab={id:e.pointerId,x:e.clientX,y:yawT};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(grab?.id===e.pointerId){const v=grab.y-(e.clientX-grab.x)/W*2.6;yawT=Math.abs(v)>.85?Math.sign(v)*(.85+(Math.abs(v)-.85)*.2):v;wake()}});
+ const drop=()=>{grab=null;yawT=Math.max(-.85,Math.min(.85,yawT));wake()};cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+ if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{pxT=e.clientX/innerWidth*2-1;wake()},{passive:true});
+ view={build,wake};build();size();frame(performance.now());stage.classList.add('on');}
+show();
+try{make3d()}catch(e){console.warn('Sin 3D:',e);$('c').hidden=true}
+}</script></body></html>
