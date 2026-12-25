@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brasa y Masa, hamburguesas y pizzas</title>
-<meta name="description" content="Arme su hamburguesa o su pizza en 3D, vea el precio al momento y pida por WhatsApp.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Arme su hamburguesa en 3D">
-<meta property="og:description" content="Ponga y quite ingredientes, vea el precio y pida por WhatsApp.">
-<meta property="og:image" content="https://muebles-la-viruta.vercel.app/comidas/doble.jpg">
-<meta name="theme-color" content="#1a0805">
+<meta name="description" content="Escoja de la carta, vea el total al momento y pida por WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pida desde la carta, con fotos y precios"><meta property="og:description" content="Escoja, vea el total y envíe el pedido por WhatsApp."><meta property="og:image" content="https://muebles-la-viruta.vercel.app/comidas/og.jpg">
+<meta name="theme-color" content="#121417">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b3241a'/%3E%3Cpath d='M6 14a10 8 0 0 1 20 0zM6 22h20a3 3 0 0 1-3 4H9a3 3 0 0 1-3-4z' fill='%23ffc42e'/%3E%3Cpath d='M5 16h22v4H5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0805;--up:#2a0f0a;--ink:#f4f4f0;--soft:#d9bfb4;--line:#f4f4f038;--oak:#ffc42e;--out:cubic-bezier(.23,1,.32,1);--pad:max(5vw,20px)}
+:root{color-scheme:dark;--bg:#121417;--up:#1b1e22;--ink:#f4f4f0;--soft:#b9bcc0;--line:#f4f4f038;--oak:#ffb52e;--out:cubic-bezier(.23,1,.32,1);--pad:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scrollbar-color:#4a4d57 var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -26,11 +23,11 @@ p{max-width:58ch}a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--oak);outline-offset:4px}
 .demo{position:relative;z-index:3;background:#000;color:var(--soft);font-size:14px;padding:7px var(--pad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#0a0b0f;font:700 17px Archivo,sans-serif;font-stretch:108%;text-decoration:none;cursor:pointer;transition:transform 140ms var(--out),background-color 160ms ease}
-.btn.g{background:#1a080580;color:var(--ink)}
+.btn.g{background:#12141780;color:var(--ink)}
 .btn:active,.seg button:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--oak);border-color:var(--oak);color:#120a02}nav a:hover{color:var(--oak)}}
 .film{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1a0805 url(/comidas/poster.jpg) 60% 50%/cover}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#121417 }
 .stage.on{background:radial-gradient(90% 80% at 62% 62%,#d4402a,#a81f14 55%,#6f0f08)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
 .over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
@@ -44,7 +41,7 @@ nav a:last-child{border:1px solid var(--ink);border-radius:3px;padding:0 18px}
 .hero p{font-size:19px;max-width:34ch;color:#fff1e6;text-shadow:0 1px 10px #6b0f08}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 #armar{justify-content:center;align-items:flex-end}
-form{width:min(430px,100%);background:#1c0906eb;border:1px solid var(--line);border-radius:6px;padding:26px;display:grid;gap:18px}
+form{width:min(430px,100%);background:#14171aeb;border:1px solid var(--line);border-radius:6px;padding:26px;display:grid;gap:18px}
 form h2{font-size:30px}
 fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:16px;padding:0;margin-bottom:8px;display:flex;justify-content:space-between}
 output{font-variant-numeric:tabular-nums;color:var(--oak)}
@@ -54,9 +51,9 @@ output{font-variant-numeric:tabular-nums;color:var(--oak)}
 .seg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #8888}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
 input::-webkit-slider-runnable-track{height:2px;background:#f4f4f080}input::-moz-range-track{height:2px;background:#f4f4f080}
-input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--oak);border:4px solid #1c0906;box-shadow:0 0 0 1px var(--oak)}
-input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--oak);border:4px solid #1c0906}
-input[type=text]{width:100%;min-height:50px;background:#1a0805;color:var(--ink);border:1px solid #f4f4f070;border-radius:3px;padding:0 14px;font:16px Archivo,sans-serif;caret-color:var(--oak)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--oak);border:4px solid #14171a;box-shadow:0 0 0 1px var(--oak)}
+input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--oak);border:4px solid #14171a}
+input[type=text]{width:100%;min-height:50px;background:#121417;color:var(--ink);border:1px solid #f4f4f070;border-radius:3px;padding:0 14px;font:16px Archivo,sans-serif;caret-color:var(--oak)}
 .hint{font-size:14px;color:var(--soft)}
 .band{padding:clamp(72px,10vw,140px) var(--pad)}.in{max-width:1360px;margin:auto}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 7vw;align-items:center}
@@ -67,7 +64,7 @@ input[type=text]{width:100%;min-height:50px;background:#1a0805;color:var(--ink);
 .phone pre{font:16px/1.5 Archivo,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:44px 16px 18px 44px;background:#005c4b;color:#fff;border-radius:12px 12px 2px 12px;padding:14px 16px}
 .shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--up);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--out)}
-.shot span{position:absolute;inset:auto 0 0;padding:90px var(--pad) 30px;background:linear-gradient(#1a080500,#1a0805e6);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.shot span{position:absolute;inset:auto 0 0;padding:90px var(--pad) 30px;background:linear-gradient(#12141700,#121417e6);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
 .shot b{font-size:clamp(24px,3vw,42px);font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
 .shot u{font-weight:600;text-underline-offset:.3em}
 @media(hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.03)}}
@@ -95,39 +92,56 @@ input:disabled{opacity:.35;cursor:default}form{gap:14px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-weight:700;font-size:18px}.tot output{font-size:26px;font-weight:900;font-stretch:112%}
 select{width:100%;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid #f4f4f05c;border-radius:3px;padding:0 10px;font:600 15px Archivo,sans-serif}
 @media(max-width:820px){.seg.wrap{gap:5px}.seg.wrap button{min-height:40px;flex:1 1 28%}.tot{padding-top:6px}.tot output{font-size:21px}}
+
+.hero2{position:relative;min-height:calc(100svh - 38px);display:flex;flex-direction:column;padding:0 var(--pad);overflow:hidden;isolation:isolate;background:#1a1e24}
+.pic{position:absolute;z-index:-1;inset:0 0 0 43%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(calc(1 + var(--z,0)*.12));transform-origin:50% 62%}
+.hero2:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:30%;background:linear-gradient(#12141700,#121417)}
+.hero2 h1{font-size:clamp(2.4rem,4.15vw,4.6rem)}.hero2 .hero p{text-shadow:none;color:#e4e4e0}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;padding:clamp(56px,8vw,110px) var(--pad) 36px}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(390px,54vh);gap:6px;list-style:none;margin:0;padding:0}
+.it{position:relative;overflow:hidden;background:var(--up);display:flex;flex-direction:column;justify-content:flex-end}
+.it.w{grid-column:span 2}.it.t{grid-row:span 2}
+.it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--out)}
+.it .tx{position:relative;padding:90px 26px 24px;background:linear-gradient(#0000,#0009 48%,#000d);display:grid;gap:12px}
+.it h3{font-size:clamp(22px,2vw,30px);font-weight:900;font-stretch:120%;letter-spacing:-.025em;line-height:1.02;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
+.it h3 b{color:var(--oak);font-weight:800;font-stretch:108%;letter-spacing:-.01em}
+.it p{font-size:16px;line-height:1.4;color:#e4e4e0;max-width:44ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chip,.q button{min-height:44px;border-radius:3px;font:700 15px Archivo,sans-serif;cursor:pointer;transition:transform 140ms var(--out),background-color 160ms ease,color 160ms ease}
+.chip{border:1px solid #fff9;background:#0006;color:#fff;padding:0 13px}.chip[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.q{display:flex;align-items:center;margin-left:auto}.q button{border:0;background:var(--oak);color:#1a0f00;min-width:44px;font-size:21px;line-height:1}.q .add{padding:0 20px;font-size:16px}
+.q output{min-width:42px;text-align:center;font-weight:800;color:#fff;font-size:18px}.q:not(.on) :is(.less,.more,output){display:none}.q.on .add{display:none}
+.chip:active,.q button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.it:hover img{transform:scale(1.03)}.q button:hover{background:#ffd07a}}
+.bar{position:fixed;z-index:9;inset:auto max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));margin:auto;max-width:520px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 22px;border-radius:4px;background:var(--oak);color:#1a0f00;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 14px 40px #000b;transform:translateY(150%);visibility:hidden;transition:transform 260ms var(--out),visibility 0s 260ms}
+.bar.on{transform:none;visibility:visible;transition:transform 260ms var(--out)}
+@media(max-width:820px){.hero2{min-height:calc(100svh - 58px)}.pic{inset:30% 0 0;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.pic img{object-position:50% 50%}.hero2 .hero .row{padding-bottom:26px}
+.menu{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.it,.it.w{grid-column:auto;min-height:min(104vw,560px)}.it.t{grid-row:auto;min-height:min(125vw,680px)}.it .tx{padding:110px 20px 20px}}
+@media(min-width:560px) and (max-width:1080px){.menu{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(400px,auto)}.it,.it.w{grid-column:auto;min-height:0}.it.t{grid-row:auto;min-height:0}}
 </style></head><body>
-<div class="demo">Página de muestra. El negocio, sus datos y sus precios son inventados.</div>
+<div class="demo">Página de muestra. El negocio y sus precios son inventados, y las fotos son de Unsplash.</div>
 <main>
-<div class="film" id="film">
-<div class="stage" id="stage"><canvas id="c" role="img" aria-label="Hamburguesa o pizza en tres dimensiones con los ingredientes elegidos"></canvas></div>
-<div class="over">
-<section class="scene">
+<section class="hero2" id="ini"><div class="pic"><img src="/comidas/hero.jpg" alt="Hamburguesa doble con queso derretido" fetchpriority="high"></div>
 <nav><b>Brasa y Masa</b><a href="#carta">Carta</a><a href="#pedido">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#cotizar">Pedir</a></nav>
-<div class="hero"><h1><span>Póngale</span> <span class="o">de todo.</span></h1><p>Hamburguesas a la brasa y pizzas de masa madre, a domicilio en Chapinero.</p><div class="row"><a class="btn" href="#armar">Armar mi pedido</a><a class="btn g" href="#carta">Ver la carta</a></div></div>
-</section>
-<section class="scene" id="armar"><form id="f">
-<h2>Ármela aquí</h2>
-<fieldset><legend>Qué quiere</legend><div class="seg" id="tipo"></div></fieldset>
-<fieldset><legend>Tamaño</legend><div class="seg" id="tam"></div></fieldset>
-<fieldset><legend>Lleva</legend><div class="seg wrap" id="ext"></div></fieldset>
-<div><label for="n"><span>Cantidad</span><output id="no"></output></label><input type="range" id="n" min="1" max="6" step="1"></div>
-<div class="tot"><span>Total</span><output id="tot"></output></div>
-<a class="btn" href="#cotizar">Pedir esto</a>
-</form></section>
-</div></div>
+<div class="hero"><h1><span>Recién salida</span> <span class="o">de la plancha.</span></h1><p>Hamburguesas, pizzas y perros, a domicilio en Chapinero.</p><div class="row"><a class="btn" href="#carta">Ver la carta</a></div></div></section>
+<div class="head" id="carta"><h2>¿Qué se le antoja?</h2><p class="soft">Agregue lo que quiera. El total va cambiando abajo.</p></div>
+<ul class="menu" id="menu">
+<li class="it w" data-k="doble"><img src="/comidas/doble.jpg" alt="Hamburguesa doble con queso derretido y salsa" style="object-position:50% 62%" loading="lazy"><div class="tx"><h3><span>Doble de la casa</span><b>$ 25.000</b></h3><p>Dos carnes a la plancha, queso derretido, pepinillo, cebolla y salsa rosada.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Tocineta +4.000</button><div class="q"><button type="button" class="add" aria-label="Agregar Doble de la casa">Agregar</button><button type="button" class="less" aria-label="Quitar Doble de la casa">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Doble de la casa">+</button></div></div></div></li>
+<li class="it t" data-k="pizza"><img src="/comidas/pizza.jpg" alt="Porción de pizza de pepperoni con el queso estirándose" style="object-position:50% 40%" loading="lazy"><div class="tx"><h3><span>Pizza de pepperoni</span><b>$ 38.000</b></h3><p>Masa madre, salsa de tomate y mozzarella. Ocho porciones.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Borde de queso +6.000</button><div class="q"><button type="button" class="add" aria-label="Agregar Pizza de pepperoni">Agregar</button><button type="button" class="less" aria-label="Quitar Pizza de pepperoni">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Pizza de pepperoni">+</button></div></div></div></li>
+<li class="it t" data-k="perro"><img src="/comidas/perro.jpg" alt="Perro caliente con lechuga, salsas y papas" style="object-position:50% 50%" loading="lazy"><div class="tx"><h3><span>Perro con todo</span><b>$ 16.000</b></h3><p>Pan tostado, salchicha asada, lechuga, mostaza y salsa de la casa.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Doble queso +2.500</button><div class="q"><button type="button" class="add" aria-label="Agregar Perro con todo">Agregar</button><button type="button" class="less" aria-label="Quitar Perro con todo">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Perro con todo">+</button></div></div></div></li>
+<li class="it w" data-k="clasica"><img src="/comidas/clasica.jpg" alt="Hamburguesa con queso fundido, lechuga y tomate" style="object-position:50% 55%" loading="lazy"><div class="tx"><h3><span>Clásica con queso</span><b>$ 19.000</b></h3><p>Una carne, queso fundido, lechuga crespa y tomate en pan brioche.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Huevo +2.000</button><div class="q"><button type="button" class="add" aria-label="Agregar Clásica con queso">Agregar</button><button type="button" class="less" aria-label="Quitar Clásica con queso">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Clásica con queso">+</button></div></div></div></li>
+<li class="it w" data-k="papas"><img src="/comidas/papas.jpg" alt="Plato de papas fritas doradas" style="object-position:50% 50%" loading="lazy"><div class="tx"><h3><span>Papas de la casa</span><b>$ 9.000</b></h3><p>Cortadas a mano, con piel y sal gruesa.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Queso fundido +3.500</button><div class="q"><button type="button" class="add" aria-label="Agregar Papas de la casa">Agregar</button><button type="button" class="less" aria-label="Quitar Papas de la casa">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Papas de la casa">+</button></div></div></div></li>
+<li class="it w" data-k="limonada"><img src="/comidas/limonada.jpg" alt="Vaso de limonada con rodajas de limón" style="object-position:50% 32%" loading="lazy"><div class="tx"><h3><span>Limonada natural</span><b>$ 8.000</b></h3><p>Limón exprimido en el momento y mucho hielo.</p><div class="ctl"><button type="button" class="chip" aria-pressed="false">Con hierbabuena +1.000</button><div class="q"><button type="button" class="add" aria-label="Agregar Limonada natural">Agregar</button><button type="button" class="less" aria-label="Quitar Limonada natural">−</button><output>0</output><button type="button" class="more" aria-label="Agregar otra porción de Limonada natural">+</button></div></div></div></li>
+</ul>
 <section class="band" id="cotizar"><div class="in two">
-<div><h2>Su pedido ya está escrito</h2><p>Nos llega con ingredientes, cantidad y dirección. Le confirmamos el tiempo de entrega y empezamos a cocinar.</p>
+<div><h2>Su pedido ya está escrito</h2><p>Nos llega con los platos, las cantidades y la dirección. Le confirmamos el tiempo de entrega y empezamos a cocinar.</p>
 <div class="fields"><div><label for="nom">Su nombre</label><input type="text" id="nom" autocomplete="given-name" maxlength="40"></div><div><label for="bar">Su dirección</label><input type="text" id="bar" autocomplete="street-address" maxlength="60"></div></div>
 <button class="btn" id="send" type="button">Enviar por WhatsApp</button><p id="msg" role="status"></p></div>
 <div class="phone"><header>Brasa y Masa</header><pre id="txt"></pre></div>
 </div></section>
-<section id="carta" class="works">
-<button class="shot" data-p="burger,1,queso tocineta tomate cebolla lechuga" type="button"><img src="/comidas/doble.jpg" alt="Hamburguesa doble con queso, tocineta, tomate, cebolla y lechuga" width="1600" height="900" loading="lazy"><span><b>Doble con todo</b><u>Pedir esta</u></span></button>
-<button class="shot" data-p="pizza,2,pepperoni champinon" type="button"><img src="/comidas/pizza.jpg" alt="Pizza familiar de pepperoni y champiñones" width="1200" height="800" loading="lazy"><span><b>Pepperoni y champiñón</b><u>Pedir esta</u></span></button>
-<button class="shot" data-p="burger,0,queso lechuga" type="button"><img src="/comidas/sencilla.jpg" alt="Hamburguesa sencilla con queso y lechuga" width="1200" height="800" loading="lazy"><span><b>Sencilla con queso</b><u>Pedir esta</u></span></button>
-</section>
 <section class="band oak" id="pedido"><div class="in"><h2>De la plancha a su puerta</h2><ol>
-<li><h3>Arma</h3><p>Pone y quita ingredientes, y ve el precio al momento.</p></li>
+<li><h3>Elige</h3><p>Agrega platos de la carta y ve el total al momento.</p></li>
 <li><h3>Envía</h3><p>El pedido sale escrito a nuestro WhatsApp.</p></li>
 <li><h3>Confirmamos</h3><p>Le decimos el tiempo y el valor del domicilio.</p></li>
 <li><h3>Recibe</h3><p>Paga con Nequi, tarjeta o efectivo cuando llega.</p></li></ol></div></section>
@@ -137,124 +151,22 @@ select{width:100%;min-height:44px;background:var(--bg);color:var(--ink);border:1
 <details><summary>¿Hacen pedidos grandes?</summary><p>Sí. Para más de diez personas, escríbanos el día anterior.</p></details>
 </div></div></section>
 </main>
-<footer class="band"><div class="in"><div><h2>Brasa y Masa</h2><p>Chapinero, Bogotá. Martes a domingo, de 12 m. a 10 p. m.</p><p>WhatsApp: 300 555 0173</p></div><a class="btn" href="#armar">Armar mi pedido</a></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<footer class="band"><div class="in"><div><h2>Brasa y Masa</h2><p>Chapinero, Bogotá. Martes a domingo, de 12 m. a 10 p. m.</p><p>WhatsApp: 300 555 0173</p></div><a class="btn" href="#carta">Ver la carta</a></div></footer>
+<a class="bar" id="bar2" href="#cotizar"><span id="cn"></span><span id="ct"></span></a>
 <script>{
 // Para un cliente real: ponga su celular con 57 delante y el botón abre WhatsApp.
 const TEL='';
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pesos=n=>'$ '+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
-const rnd=(n=>()=>(n=n*16807%2147483647)/2147483647)(41);
-const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
-const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
-let view=null;
-const seg=(id,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}">${v}</button>`).join('');
-
-function rig({bg,fit,tick,exposure=1.1,limit=.7}){
- const V=THREE,cv=$('c'),stage=$('stage'),film=$('film'),r=new V.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
- r.outputEncoding=V.sRGBEncoding;r.toneMapping=V.ACESFilmicToneMapping;r.toneMappingExposure=exposure;r.shadowMap.enabled=true;r.shadowMap.type=V.PCFSoftShadowMap;
- const L=c=>new V.Color(c).convertSRGBToLinear(),S=new V.Scene(),cam=new V.PerspectiveCamera(30,1,.1,80);if(bg)S.background=L(bg);
- {const e=new V.Scene(),p=(x,y,z,w,h,c,i)=>{const m=new V.Mesh(new V.PlaneGeometry(w,h),new V.MeshBasicMaterial({color:L(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.background=L('#1a1716');p(0,5,2,5,3,'#fff1dc',4);p(-5,2,2,1.6,5,'#ffffff',3);p(5,2,-1,1.4,5,'#ffd9b0',3);p(0,1,-6,6,2,'#ffffff',.8);const g=new V.PMREMGenerator(r);S.environment=g.fromScene(e,.03).texture}
- let W=1,H=1,yaw=0,yawT=0,px=0,pxT=0,run=0,seen=true,last=0,force=null;
- const api={V,L,S,cam,r,P:(c,ro=.8,me=0,x={})=>new V.MeshStandardMaterial({color:L(c),roughness:ro,metalness:me,envMapIntensity:.6,...x}),tex:c=>{const t=new V.CanvasTexture(c);t.encoding=V.sRGBEncoding;t.anisotropy=8;return t}};
- function frame(now){run=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;const k=1-Math.exp(-dt*4.2);yaw=calm?yawT:mix(yaw,yawT,k);px=mix(px,pxT,k);
-  const f=force,thin=W<=820,small=H<790,prog=f?f.p:ease(cl(-film.getBoundingClientRect().top/Math.max(1,film.offsetHeight-H))),more=tick(dt,prog,k),q=fit(prog,thin);
-  const tan=Math.tan(cam.fov*Math.PI/360),as=W/H,fw=f?f.fw:thin?mix(.86,.72,prog):mix(.4,.44,prog),fh=f?f.fh:thin?mix(small?.32:.38,small?.22:.29,prog):mix(.68,.62,prog),d=Math.max(q.w/(2*tan*as*fw),q.h/(2*tan*fh)),a=(f?f.a:q.a)+yaw+px*.05,t=q.t;
-  cam.position.set(Math.sin(a)*Math.cos(t)*d,q.y+Math.sin(t)*d,Math.cos(a)*Math.cos(t)*d);cam.lookAt(0,q.y,0);cam.aspect=as;
-  const ox=f?f.x:thin?0:mix(.21,-.19,prog),oy=f?f.y:thin?mix(small?.13:.1,small?-.34:-.3,prog):.01;cam.setViewOffset(W,H,-ox*W,-oy*H,W,H);r.render(S,cam);
-  if(more||Math.abs(yaw-yawT)>.001||Math.abs(px-pxT)>.002)wake()}
- function wake(){if(!run&&seen)run=requestAnimationFrame(t=>{if(t-last>200)last=t-16;frame(t)})}
- api.wake=wake;api.start=()=>{const size=()=>{W=stage.clientWidth;H=stage.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,W<821?2:1.75));r.setSize(W,H,false);wake()};
-  new ResizeObserver(size).observe(stage);new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()}).observe(stage);addEventListener('scroll',wake,{passive:true});
-  let grab=null;cv.addEventListener('pointerdown',e=>{if(grab)return;grab={id:e.pointerId,x:e.clientX,y:yawT};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',e=>{if(grab?.id===e.pointerId){const v=grab.y-(e.clientX-grab.x)/W*(W<821?3:4);yawT=Math.abs(v)>limit?Math.sign(v)*(limit+(Math.abs(v)-limit)*.2):v;wake()}});
-  const drop=()=>{grab=null;yawT=Math.max(-limit,Math.min(limit,yawT));wake()};cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
-  if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{pxT=e.clientX/innerWidth*2-1;wake()},{passive:true});
-  size();frame(performance.now());stage.classList.add('on')};
- return api}
-
-
-const TT={burger:'Hamburguesa',pizza:'Pizza'},TAM={burger:[['Sencilla',18000],['Doble',25000],['Triple',31000]],pizza:[['Personal',16000],['Mediana',32000],['Familiar',46000]]};
-const EX={burger:{queso:['Queso',2500],tocineta:['Tocineta',4000],tomate:['Tomate',0],cebolla:['Cebolla',0],lechuga:['Lechuga',0]},pizza:{pepperoni:['Pepperoni',4000],champinon:['Champiñón',3500],pina:['Piña',2500],jamon:['Jamón',3500]}};
-let s={tipo:'burger',tam:1,ext:{burger:new Set(['queso','tomate','cebolla','lechuga']),pizza:new Set(['pepperoni','champinon'])},n:1,nom:'',bar:''};
-const total=()=>s.n*(TAM[s.tipo][s.tam][1]+[...s.ext[s.tipo]].reduce((a,k)=>a+EX[s.tipo][k][1],0));
-const lista=()=>Object.keys(EX[s.tipo]).filter(k=>s.ext[s.tipo].has(k)).map(k=>EX[s.tipo][k][0].toLowerCase()).join(', ');
-const text=()=>`Hola${s.nom?', soy '+s.nom:''}. Quiero pedir:\n\n${s.n} ${TT[s.tipo].toLowerCase()}${s.n>1?'s':''} ${TAM[s.tipo][s.tam][0].toLowerCase()}${s.n>1?(s.tipo==='pizza'&&s.tam===0?'es':'s'):''}\nCon: ${lista()||'nada adicional'}\nTotal: ${pesos(total())}, sin domicilio${s.bar?'\nDirección: '+s.bar:''}\n\n¿En cuánto tiempo llega?`;
-function show(){seg('tam',TAM[s.tipo].map(a=>a[0]));$('ext').innerHTML=Object.entries(EX[s.tipo]).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${s.ext[s.tipo].has(k)}">${v[0]}</button>`).join('');
- for(const id of['tipo','tam'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===String(s[id]));live()}
-function live(){$('n').value=s.n;$('no').textContent=s.n;$('tot').textContent=pesos(total());$('txt').textContent=text();for(const k of['nom','bar'])if($(k).value!==s[k])$(k).value=s[k];view?.build()}
-seg('tipo',TT);
-const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){fn(b.dataset.k,b)}});
-const mark=id=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===String(s[id]))};
-pick('tipo',k=>{if(s.tipo!==k){s.tipo=k;show()}});pick('tam',k=>{s.tam=+k;mark('tam');live()});
-pick('ext',(k,b)=>{const e=s.ext[s.tipo];e.has(k)?e.delete(k):e.add(k);b.setAttribute('aria-pressed',e.has(k));live()});
-$('n').addEventListener('input',e=>{s.n=+e.target.value;live()});for(const k of['nom','bar'])$(k).addEventListener('input',e=>{s[k]=e.target.value;$('txt').textContent=text()});
-for(const b of document.querySelectorAll('.shot'))b.addEventListener('click',()=>{const[t,z,x]=b.dataset.p.split(',');s.tipo=t;s.tam=+z;s.ext[t]=new Set(x.split(' '));show();$('armar').scrollIntoView()});
-function make3d(){
- let pz=0,HT=1.6,YC=.8,open=1;
- const R=rig({bg:null,exposure:.74,limit:1.2,tick,fit:(p,thin)=>({w:mix(2.75,3.05,pz),h:mix(Math.max(2,HT),2.5,pz),a:mix(-.35,.1,p),t:mix(mix(.12,.24,p),mix(.62,.82,p),pz),y:mix(YC,.1,pz)})}),{V,L,S,P,tex}=R;
- const key=new V.SpotLight('#fff0dc',2.6,30,.5,.8,1);key.position.set(-3.5,7,4.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=3;key.shadow.camera.far=16;key.shadow.bias=-.0005;key.shadow.normalBias=.02;key.shadow.radius=5;
- const rim=new V.DirectionalLight('#ffb27a',1.5);rim.position.set(4,3,-5);S.add(key,key.target,rim,new V.HemisphereLight('#ffe6d0','#7a1a10',.55));
- const floor=new V.Mesh(new V.PlaneGeometry(80,80),new V.ShadowMaterial({color:'#3a0502',opacity:.55}));floor.rotation.x=-Math.PI/2;floor.position.y=-.09;floor.receiveShadow=true;S.add(floor);
- const lathe=(pts,m,n=72)=>{const k=new V.Mesh(new V.LatheGeometry(pts.map(p=>new V.Vector2(...p)),n),m);k.castShadow=k.receiveShadow=true;return k};
- S.add(lathe([[0,-.085],[1.05,-.085],[1.5,-.03],[1.62,.0],[1.6,.02],[1.45,-.015],[1.1,-.045],[0,-.045]],P('#efe6d6',.35,0,{side:2})));
- const vary=(g,f)=>{const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=[a.getX(i),a.getY(i),a.getZ(i)];f(p,i);a.setXYZ(i,...p)}g.computeVertexNormals();return g};
- const tint=(g,f)=>{const a=g.attributes.position,c=[];for(let i=0;i<a.count;i++){const q=f(a.getX(i),a.getY(i),a.getZ(i),i);c.push(q.r,q.g,q.b)}g.setAttribute('color',new V.Float32BufferAttribute(c,3));return g};
- const vc=(ro,x={})=>new V.MeshStandardMaterial({vertexColors:true,roughness:ro,envMapIntensity:.6,...x});
- const pale=L('#eebd72'),gold=L('#c9752a'),dark=L('#8d4413'),C=(a,b,k)=>a.clone().lerp(b,cl(k));
- // --- Hamburguesa
- const bur=new V.Group(),piz=new V.Group();S.add(bur,piz);const lay={};
- const def=(k,h,...m)=>{const g=new V.Group();g.add(...m);g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});g.visible=false;bur.add(g);lay[k]={g,h,y:0,on:false}};
- const bunM=vc(.42);
- {const pts=[[0,0],[.78,0],[.87,.008],[.94,.03],[.99,.06],[1.02,.1],[1.03,.14],[1.025,.18],[1.0,.22],[.96,.245],[.9,.26],[0,.26]],m=lathe(pts,bunM);tint(m.geometry,(x,y,z)=>y>.235?pale:C(gold,pale,(y-.12)/.12));def('base',.25,m)}
- {const pts=[[0,.03],[.6,.01],[.86,0],[.93,.005],[.98,.02],[1.02,.05],[1.045,.08],[1.05,.11]];for(let i=1;i<=22;i++){const a=i/22*Math.PI/2;pts.push([1.05*Math.pow(Math.cos(a),.72),.11+.55*Math.sin(a)])}pts[pts.length-1][0]=0;const m=lathe(pts,bunM,96);tint(m.geometry,(x,y)=>y<.05?pale:C(C(pale,gold,(y-.03)/.14),dark,(y-.3)/.75));
-  const sd=new V.InstancedMesh(new V.SphereGeometry(.034,10,8),P('#fbeccb',.5),120),o=new V.Object3D();for(let i=0;i<120;i++){const u=.1+.98*Math.sqrt((i+.5)/120),a=i*2.39996+rnd()*.3,t=Math.PI/2-u*1.02,rr=1.05*Math.pow(Math.max(0,Math.cos(t)),.72),y=.11+.55*Math.sin(t);o.position.set(Math.cos(a)*rr,y+.004,Math.sin(a)*rr);o.lookAt(Math.cos(a)*rr*1.8,y+1.1,Math.sin(a)*rr*1.8);o.rotateZ(rnd()*6);o.scale.set(.75,1.3,.45);o.updateMatrix();sd.setMatrixAt(i,o.matrix)}def('tapa',.66,m,sd)}
- {const g=new V.RingGeometry(.05,1.2,150,12);g.rotateX(-Math.PI/2);vary(g,p=>{const d=Math.hypot(p[0],p[2]),a=Math.atan2(p[2],p[0]),f=Math.pow(d/1.2,4);const k=1+f*(.05*Math.sin(a*7)+.03*Math.sin(a*17));p[0]*=k;p[2]*=k;p[1]=.05+f*(-.06+.075*Math.sin(a*13+1)+.04*Math.sin(a*29))});const a=L('#a9c84e'),b=L('#2f7d1c');tint(g,(x,y,z)=>C(a,b,(Math.hypot(x,z)-.75)*2.2));def('lechuga',.09,new V.Mesh(g,vc(.5,{side:2})))}
- for(let n=0;n<3;n++){const pts=[[0,0],[.86,0],[1.0,.05],[1.05,.13],[1.02,.21],[.9,.26],[0,.26]],full=[];for(let i=0;i<pts.length-1;i++)for(let j=0;j<5;j++)full.push([mix(pts[i][0],pts[i+1][0],j/5),mix(pts[i][1],pts[i+1][1],j/5)]);full.push(pts[6]);const m=lathe(full,vc(.62,{envMapIntensity:.5}),120);
-  vary(m.geometry,p=>{const a=Math.atan2(p[2],p[0]),d=Math.hypot(p[0],p[2]);if(d<.02)return;const q=1+.018*Math.sin(a*9+n)+.014*Math.sin(a*23+p[1]*30)+.012*Math.sin(a*41-p[1]*50+n*2);p[0]*=q;p[2]*=q;p[1]+=.01*Math.sin(p[0]*17)*Math.sin(p[2]*19)});
-  const a=L('#6b361b'),b=L('#32170c');tint(m.geometry,(x,y,z)=>C(a,b,.5+.5*Math.sin(x*23+n)*Math.sin(z*27+y*31)));m.rotation.y=n*1.3;def('carne'+n,.25,m);
-  const g=new V.PlaneGeometry(2.02,2.02,60,60);g.rotateX(-Math.PI/2);g.rotateY(.5+n*.7);vary(g,p=>{const d=Math.hypot(p[0],p[2]),v=Math.max(0,d-1.09);p[1]=.024-v*.95-v*v*.5;if(v){const k=(1.09+v*.22)/d;p[0]*=k;p[2]*=k}});const c2=g.clone();vary(c2,p=>{p[1]-=.03});def('queso'+n,.03,new V.Mesh(g,P('#f59a0c',.38,0,{side:2})))}
- {const a=L('#b3341f'),b=L('#f3c9a0'),ms=[];for(let i=0;i<3;i++){const g=new V.PlaneGeometry(2.4,.4,90,8);g.rotateX(-Math.PI/2);tint(g,(x,y,z)=>C(a,b,Math.pow(.5+.5*Math.sin(z*26+Math.sin(x*4+i)*1.1),3)));vary(g,p=>{const e=Math.max(0,Math.abs(p[0])-1);p[1]=.04+.035*Math.sin(p[0]*13+i*2)-e*.5});const m=new V.Mesh(g,vc(.4,{side:2}));m.position.z=(i-1)*.46;m.rotation.y=(i-1)*.12;ms.push(m)}def('tocineta',.08,...ms)}
- {const ms=[],m=P('#ecd3e4',.3,0,{transparent:true,opacity:.95}),q=P('#9a4a8a',.35);for(let i=0;i<4;i++)for(const[rr,mm]of[[.4,q],[.33,m],[.24,m]]){const k=new V.Mesh(new V.TorusGeometry(rr,.028,10,48),mm);k.rotation.x=Math.PI/2;k.position.set(Math.cos(i*1.57+.4)*.55,.035+(i%2)*.012,Math.sin(i*1.57+.4)*.55);k.scale.z=1.1;ms.push(k)}def('cebolla',.065,...ms)}
- {const[c,g]=canvas(512,512);g.fillStyle='#c5281a';g.fillRect(0,0,512,512);g.fillStyle='#e8583c';g.beginPath();g.arc(256,256,226,0,7);g.fill();for(let i=0;i<6;i++){g.save();g.translate(256,256);g.rotate(i*Math.PI/3);g.fillStyle='#b92015';g.beginPath();g.ellipse(125,0,72,50,0,0,7);g.fill();g.fillStyle='#f6cf86';for(let j=0;j<9;j++){g.beginPath();g.ellipse(75+rnd()*100,-32+rnd()*64,8,5,rnd()*3,0,7);g.fill()}g.restore()}
-  const top=new V.MeshStandardMaterial({map:tex(c),roughness:.25,envMapIntensity:.7}),side=P('#c92a1b',.25),ms=[];for(let i=0;i<4;i++){const k=new V.Mesh(new V.CylinderGeometry(.5,.5,.075,48),[side,top,top]);k.position.set(Math.cos(i*1.57)*.53,.04+(i%2)*.014,Math.sin(i*1.57)*.53);k.rotation.z=(i%2?1:-1)*.02;ms.push(k)}def('tomate',.09,...ms)}
- // --- Pizza: ocho porciones que se juntan al bajar
- const slices=[],tops={pepperoni:[],champinon:[],pina:[],jamon:[]},topY={pepperoni:0,champinon:0,pina:0,jamon:0};
- {const[c,g]=canvas(1024,1024);g.fillStyle='#b8321a';g.fillRect(0,0,1024,1024);for(let i=0;i<900;i++){const a=rnd()*6.3,d=Math.sqrt(rnd())*450,x=512+Math.cos(a)*d,y=512+Math.sin(a)*d,z=16+rnd()*46;g.fillStyle=['#f7bd4a','#f2a92e','#fbd074','#e8922a'][i%4]+'c8';g.beginPath();g.ellipse(x,y,z,z*(.6+rnd()*.4),rnd()*3,0,7);g.fill()}
-  for(let i=0;i<120;i++){const a=rnd()*6.3,d=Math.sqrt(rnd())*450,z=4+rnd()*15;g.fillStyle=`rgba(${150+rnd()*40},${70+rnd()*25},20,${.2+rnd()*.35})`;g.beginPath();g.ellipse(512+Math.cos(a)*d,512+Math.sin(a)*d,z,z*.7,rnd()*3,0,7);g.fill()}
-  for(let i=0;i<70;i++){const a=rnd()*6.3,d=Math.sqrt(rnd())*440;g.fillStyle='#2f6b25';g.save();g.translate(512+Math.cos(a)*d,512+Math.sin(a)*d);g.rotate(rnd()*6);g.fillRect(-7,-2,14,4);g.restore()}
-  const cheese=new V.MeshStandardMaterial({map:tex(c),roughness:.4,envMapIntensity:.6}),dough=P('#e3ad63',.7),crust=vc(.6),A=Math.PI/4,RR=1.3;
-  const shp=new V.Shape();shp.moveTo(-.055,-.16);shp.lineTo(.055,-.16);shp.lineTo(.045,0);shp.bezierCurveTo(.2,0,.2,.17,0,.18);shp.bezierCurveTo(-.2,.17,-.2,0,-.045,0);const mush=new V.ExtrudeGeometry(shp,{depth:.025,bevelSize:.008,bevelThickness:.008,bevelSegments:2});mush.scale(.8,.8,1);mush.rotateX(-Math.PI/2);
-  const G={pepperoni:new V.CylinderGeometry(.155,.145,.03,30),champinon:mush,pina:new V.CylinderGeometry(.17,.15,.07,10,1,false,0,.95),jamon:new V.BoxGeometry(.17,.035,.17)},M={pepperoni:P('#8e1f14',.4),champinon:P('#d9c29a',.6),pina:P('#ffd02e',.35),jamon:P('#ef9a94',.4)};
-  const at={pepperoni:[[.52,.5],[.92,.26],[.95,.74]],champinon:[[.74,.5],[1.05,.5],[.4,.35]],pina:[[.68,.24],[.72,.78],[1.1,.15]],jamon:[[.33,.6],[.85,.5],[1.08,.88],[.6,.82]]};
-  for(let i=0;i<8;i++){const w=new V.Group(),t0=i*A,mid=t0+A/2,add=(m,p=w)=>{m.castShadow=m.receiveShadow=true;p.add(m);return m};
-   const g1=new V.RingGeometry(.001,RR,14,12,-t0-A,A);g1.rotateX(-Math.PI/2);vary(g1,p=>{p[1]=.082+.012*Math.sin(p[0]*11)*Math.sin(p[2]*13)});add(new V.Mesh(g1,cheese));
-   const b=new V.CylinderGeometry(RR,RR,.075,14,1,false,Math.PI/2-t0-A,A);b.translate(0,.04,0);add(new V.Mesh(b,dough));
-   for(const a of[t0,t0+A]){const e=new V.Mesh(new V.PlaneGeometry(RR,.075),P('#e3ad63',.7,0,{side:2}));e.position.set(Math.cos(a)*RR/2,.04,Math.sin(a)*RR/2);e.rotation.y=-a;add(e)}
-   const tg=new V.TorusGeometry(RR,.125,14,22,A);tg.rotateX(Math.PI/2);tg.rotateY(-t0);vary(tg,p=>{const a=Math.atan2(p[2],p[0]),d=Math.hypot(p[0],p[2]),q=1+.012*Math.sin(a*17)+.008*Math.sin(a*37);p[0]*=q;p[2]*=q;p[1]=p[1]*.95+.085+.012*Math.sin(a*21)});tint(tg,(x,y,z)=>C(C(pale,gold,(y-.02)/.14),dark,.75*Math.pow(.5+.5*Math.sin(x*19)*Math.sin(z*23),2)*cl((y-.08)*9)));add(new V.Mesh(tg,crust));
-   for(const a of[t0+.012,t0+A-.012]){const c=new V.Mesh(new V.SphereGeometry(.112,14,10),P('#dba055',.65));c.position.set(Math.cos(a)*RR,.085,Math.sin(a)*RR);c.scale.set(.96,.9,.96);add(c)}
-   for(const k in at){const q=new V.Group();w.add(q);tops[k].push(q);for(const[d,f]of at[k]){const a=t0+A*(.14+.72*f),m=new V.Mesh(G[k],M[k]);m.position.set(Math.cos(a)*d*.98,.1,Math.sin(a)*d*.98);m.rotation.set((rnd()-.5)*.14,rnd()*6.3,(rnd()-.5)*.14);add(m,q)}}
-   piz.add(w);slices.push({w,mid})}}
- let prev=null;
- function build(){const e=s.ext.burger,seq=['base'];if(e.has('lechuga'))seq.push('lechuga');for(let i=0;i<=s.tam;i++){seq.push('carne'+i);if(e.has('queso'))seq.push('queso'+i)}for(const k of['tocineta','cebolla','tomate'])if(e.has(k))seq.push(k);seq.push('tapa');
-  const fresh=prev!==s.tipo;let y=0;for(const k in lay)lay[k].want=false;seq.forEach((k,i)=>{const l=lay[k];l.want=true;l.to=y;l.i=i;if(!l.on||(fresh&&prev)){l.on=true;l.y=y+(calm?0:2.4+i*.12);l.v=0}y+=l.h});for(const k in lay)if(!lay[k].want)lay[k].on=false;
-  lay.N=seq.length;lay.T=y;Object.defineProperty(lay,'N',{enumerable:false,configurable:true,writable:true});Object.defineProperty(lay,'T',{enumerable:false,configurable:true,writable:true});
-  for(const k in tops){const on=s.ext.pizza.has(k);if(on&&(!tops[k].on||(fresh&&prev)))topY[k]=calm?0:1.8;tops[k].on=on;for(const q of tops[k])q.visible=on}
-  prev=s.tipo;R.wake()}
- let sc=1;
- function tick(dt,p,k){let more=false;const near=(a,b)=>{if(Math.abs(a-b)>.002){more=true;return calm?b:mix(a,b,1-Math.exp(-dt*7))}return b};
-  const P1=s.tipo==='pizza'?1:0;pz=near(pz,P1);bur.visible=pz<.5;piz.visible=pz>=.5;open=1-p;
-  const gap=.17*open;HT=near(HT,lay.T+gap*(lay.N-1));YC=HT/2;
-  for(const n in lay){const l=lay[n];l.g.visible=l.on;if(!l.on)continue;l.y=near(l.y,l.to);l.g.position.y=l.y+l.i*gap;l.g.rotation.y=l.i*.5*open}
-  const z=[.74,.88,1.04][s.tam];sc=near(sc,s.tipo==='pizza'?z:1);piz.scale.setScalar(sc);
-  slices.forEach((q,i)=>{const d=.03*open+(i===7||i===0?0:0)+.26*open;q.w.position.set(Math.cos(q.mid)*d,open*(.05+.12*(i%2)),Math.sin(q.mid)*d)});
-  for(const n in tops){topY[n]=near(topY[n],0);tops[n].forEach((q,i)=>q.position.y=topY[n]*(1+i*.12))}
-  return more}
- build();R.start();view={build}}
-
-$('f').addEventListener('submit',e=>e.preventDefault());
-$('send').addEventListener('click',()=>{if(TEL)location.href='https://wa.me/'+TEL+'?text='+encodeURIComponent(text());else $('msg').textContent='Esto es una muestra y no envía nada. En la página de su negocio, este botón abre WhatsApp con el mensaje listo para su número.'});
+const $=i=>document.getElementById(i),pesos=n=>'$ '+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const M={doble:['Doble de la casa',25000,'Tocineta',4000],pizza:['Pizza de pepperoni',38000,'Borde de queso',6000],perro:['Perro con todo',16000,'Doble queso',2500],clasica:['Clásica con queso',19000,'Huevo',2000],papas:['Papas de la casa',9000,'Queso fundido',3500],limonada:['Limonada natural',8000,'Con hierbabuena',1000]},n={},x={};let far=false;
+const sel=()=>Object.keys(M).filter(k=>n[k]),sum=k=>n[k]*(M[k][1]+(x[k]?M[k][3]:0)),total=()=>sel().reduce((a,k)=>a+sum(k),0);
+const text=()=>{const s=sel();if(!s.length)return'Su pedido aparece aquí cuando agregue algo de la carta.';const u=$('nom').value.trim(),d=$('bar').value.trim();return`Hola${u?', soy '+u:''}. Quiero pedir:\n\n${s.map(k=>`${n[k]} × ${M[k][0]}${x[k]?` (${M[k][2].toLowerCase()})`:''}: ${pesos(sum(k))}`).join('\n')}\n\nTotal: ${pesos(total())}, sin domicilio${d?'\nDirección: '+d:''}\n\n¿En cuánto tiempo llega?`};
+function show(){for(const e of document.querySelectorAll('.it')){const k=e.dataset.k;e.querySelector('.q').classList.toggle('on',!!n[k]);e.querySelector('output').textContent=n[k]||0;e.querySelector('.chip').setAttribute('aria-pressed',!!x[k])}
+ const c=sel().reduce((a,k)=>a+n[k],0);$('cn').textContent=`Ver pedido (${c})`;$('ct').textContent=pesos(total());$('bar2').classList.toggle('on',c>0&&!far);$('txt').textContent=text()}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.closest('.it').dataset.k,q=b.closest('.it').querySelector('.q');if(b.classList.contains('chip')){x[k]=!x[k];if(x[k]&&!n[k])n[k]=1}else n[k]=Math.max(0,Math.min(20,(n[k]||0)+(b.classList.contains('less')?-1:1)));if(!n[k])x[k]=false;show();if(b.classList.contains('add'))q.querySelector('.more').focus({preventScroll:true});else if(!n[k]&&b.classList.contains('less'))q.querySelector('.add').focus({preventScroll:true})});
+for(const k of['nom','bar'])$(k).addEventListener('input',show);
+$('send').addEventListener('click',()=>{if(!sel().length)$('msg').textContent='Agregue primero algo de la carta.';else if(TEL)location.href='https://wa.me/'+TEL+'?text='+encodeURIComponent(text());else $('msg').textContent='Esto es una muestra y no envía nada. En la página de su negocio, este botón abre WhatsApp con el pedido listo para su número.'});
+new IntersectionObserver(e=>{far=e[0].isIntersecting;show()},{rootMargin:'0px 0px -30%'}).observe($('cotizar'));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const h=$('ini');if(scrollY<h.offsetHeight*1.2)h.style.setProperty('--z',Math.min(1,scrollY/h.offsetHeight))},{passive:true});
 for(const q of document.querySelectorAll('summary'))q.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg>');
 show();
-try{make3d()}catch(e){console.warn('Sin 3D:',e);$('c').hidden=true}
 }</script></body></html>
