@@ -3,5 +3,18 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "host",
+          "value": "muebles-la-viruta.vercel.app"
+        }
+      ],
+      "destination": "/ejemplos",
+      "permanent": false
+    }
+  ]
 }

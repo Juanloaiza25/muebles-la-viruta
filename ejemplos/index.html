@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Páginas que traen el pedido escrito, por Juan Loaiza</title>
+<meta name="description" content="Cuatro ejemplos para probar: comidas, barberías, muebles y ventanas. El cliente arma lo que quiere y el pedido llega por WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Páginas que traen el pedido escrito"><meta property="og:description" content="Pruebe cuatro ejemplos: comidas, barberías, muebles y ventanas."><meta property="og:image" content="https://muebles-la-viruta.vercel.app/comidas/doble.jpg">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23101010'/%3E%3Cpath d='M6 6h9v9H6zM17 6h9v9h-9zM6 17h9v9H6zM17 17h9v9h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pad:max(5vw,20px);--out:cubic-bezier(.23,1,.32,1)}*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f4f0;font:18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:clamp(28px,5vw,64px) var(--pad) clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 6vw;align-items:end}
+h1{margin:0;font-size:clamp(2.3rem,5.4vw,5.4rem);font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:.96;text-transform:uppercase;text-wrap:balance}
+p{margin:0;max-width:44ch;color:#cfcdc6}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.p{position:relative;overflow:hidden;height:min(64vh,46vw);min-height:320px;color:#fff;text-decoration:none;background:#1b1b1b}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--out)}
+.p span{position:absolute;inset:auto 0 0;padding:110px clamp(20px,3vw,44px) 28px;background:linear-gradient(#0000,#000d);display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:end}
+.p b{grid-column:1/-1;font-size:clamp(26px,3.2vw,46px);font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.p em{font-style:normal}.p u{font-weight:700;text-underline-offset:.3em}
+:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@media(hover:hover) and (pointer:fine){.p:hover img{transform:scale(1.035)}}
+footer{padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}footer a{color:inherit;font-weight:700;text-underline-offset:.25em;padding:10px 0}
+@media(max-width:760px){header,main{grid-template-columns:1fr}.p{height:78vw;min-height:290px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>El pedido llega escrito</h1><p>Su cliente arma lo que quiere, y a usted le llega por WhatsApp, listo para responder. Pruebe el ejemplo de su oficio.</p></header>
+<main>
+<a class="p" href="/comidas"><img src="/comidas/doble.jpg" alt="Hamburguesa doble en 3D" style="object-position:50% 60%" fetchpriority=high><span><b>Comidas</b><em>El cliente arma su hamburguesa o su pizza y ve el precio.</em><u>Probar</u></span></a>
+<a class="p" href="/barberia"><img src="/barberia/ambos.jpg" alt="Silla de barbería en 3D" style="object-position:50% 40%"><span><b>Barberías</b><em>Elige servicio, barbero, día y hora.</em><u>Probar</u></span></a>
+<a class="p" href="/muebles"><img src="/closet.jpg" alt="Clóset en 3D" style="object-position:50% 50%"><span><b>Muebles</b><em>Arma el clóset con las medidas de su pared.</em><u>Probar</u></span></a>
+<a class="p" href="/ventanas"><img src="/ventanas/puerta.jpg" alt="Puerta corrediza en 3D" style="object-position:50% 60%"><span><b>Ventanas y cortinas</b><em>Cambia medidas, aluminio y cortina.</em><u>Probar</u></span></a>
+</main>
+<footer><p>Los negocios de estos ejemplos son inventados.</p><a href="https://juanloaiza25-portfolio.vercel.app/">Hechos por Juan Loaiza</a></footer>
+</body></html>
