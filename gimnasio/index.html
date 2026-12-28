@@ -7,7 +7,7 @@
 <script>{const h=document.documentElement;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)h.classList.add('an');
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const d=self.navigation?.activation?.from?.url||'';if(/\/(juan|ejemplos)\/?([?#]|$)/.test(d)){const p=document.querySelector('main>*');if(p&&!scrollY){p.style.viewTransitionName='portada';e.viewTransition.finished.finally(()=>p.style.viewTransitionName='')}}})}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eceeef;--up:#fff;--ink:#101214;--soft:#474d53;--line:#10121433;--line2:#10121480;--ac:#ff5a24;--on:#101214;--demo:#101214;--r:4px;--out:cubic-bezier(.23,1,.32,1);--pad:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -94,6 +94,17 @@ html.an main h2 .ti{transform-origin:0 100%;transform:scaleY(.1);opacity:0}html.
 .vh{align-self:start;margin-top:auto;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 140ms var(--out)}.vh:active{transform:scale(.97)}.cl figcaption p{margin-top:12px}@media(hover:hover) and (pointer:fine){.vh:hover{background:var(--ac)}.cl figure img{transition:transform 700ms var(--out)}.cl figure:hover img{transform:scale(1.05)}}
 .lug{background:var(--ac)}.lug h2{font-size:clamp(2.8rem,4.6vw,4.8rem)}.top nav{gap:4px 20px}.top nav a:last-of-type{padding:0 14px}@media(max-width:1180px) and (min-width:821px){.top nav a:not(:last-of-type){display:none}}.lug .paso{color:var(--ink)}.lug .hor td{border-color:#10121455}.lug .vivo.no:before{background:var(--ink)}.lug .vivo:before{box-shadow:0 0 0 3px #fff}
 @media(max-width:820px){.tipos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}.tipos button{flex:none}.vh{min-height:40px;padding:0 12px;font-size:15px}.carga svg{width:132%;margin-left:-16%}.carga p{text-align:left;margin-top:4px}}
+
+/* Estilo: brutalista. Bordes negros, cero esquinas redondas y letra de afiche. */
+:root{--r:0px;--rd:0px;--bg:#fff;--line:#101214;--line2:#101214;--mb:#fff;--ms:#101214;--mv:#ff5a2455;--mt:#101214;--n:4px solid #101214}
+h1,h2,.top nav b,.plan .pr output,.cl b,.cinta span{font-family:Anton,Archivo,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:-.015em;line-height:1.02}h1{font-size:clamp(4rem,8.3vw,10rem);line-height:.98!important}h2{font-size:clamp(3rem,7vw,7.4rem)}
+.top{border-bottom:var(--n)}.top .ph{border-left:var(--n)}.top nav{margin:0 -3vw 0 calc(var(--pad)*-1);padding:14px 3vw 14px var(--pad);border-bottom:var(--n)}.top nav a:last-of-type,.btn,.op button{border:3px solid #101214}.btn{border-radius:0;font-weight:800}.btn:hover{background:#fff;color:#101214}
+.tab{gap:0;border:var(--n)}.tab>*{border-right:2px solid #101214;border-bottom:2px solid #101214}.tab button,.tab .no{border-radius:0}.tab button{border:0;border-right:2px solid #101214;border-bottom:2px solid #101214;min-height:66px}.tab .t{padding-left:12px}.tab .no{background:repeating-linear-gradient(-45deg,#fff 0 7px,#10121426 7px 9px)}.tab button[aria-pressed=true]{background:#ff5a24;color:#101214}.tab .h{background:#101214;color:#fff}
+.plan input{border:3px solid #101214}.phone{border-radius:0;border:var(--n)}.phone pre{border-radius:0}.phone header{font-weight:800}
+.cl .f{gap:4px;background:#101214}.cl{border-block:var(--n)}.cl img{filter:grayscale(1) contrast(1.15)}.cl figure:hover img{filter:none}.vh{border-radius:0;font-weight:800}
+.lug{border-bottom:var(--n)}.lug .mp{border-right:var(--n)}.lug .ca{stroke:#101214}.lug text{fill:#101214}.lug .ru{stroke-width:13}
+details,details:last-child{border-width:3px}summary{font-weight:800}.prox{border-top-width:4px}.dias button{border-radius:0;border:2px solid #101214;background:#fff}
+@media(max-width:820px){.top .ph{border-left:0;border-top:var(--n)}.top nav{margin-right:calc(var(--pad)*-1)}.lug .mp{border-right:0;border-bottom:var(--n)}.tab{grid-template-columns:84px minmax(0,1fr)}}
 </style></head><body>
 <div class="demo">Página de muestra. El negocio y sus precios son inventados, y las fotos son de Unsplash. <a href="/juan" style="color:inherit;white-space:nowrap">Hecha por Juan Loaiza</a></div>
 <main><section class="top"><div class="l"><nav><b>Hierro Norte</b><a href="#semana">Horarios</a><a href="#clases">Clases</a><a href="#donde">Dónde queda</a><a href="#plan">Mi plan</a></nav><h1>La primera clase es gratis</h1><p>Gimnasio de barrio en Envigado. Grupos de doce personas y un entrenador que corrige.</p><div class="go"><a class="btn" href="#semana">Armar mi semana</a></div><button type="button" class="prox" id="prox"></button></div><div class="ph"><img src="/gimnasio/hero.jpg" alt="Mujer haciendo sentadilla con barra" fetchpriority="high"><span class="per" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></section>
