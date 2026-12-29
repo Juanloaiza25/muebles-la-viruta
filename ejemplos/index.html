@@ -29,7 +29,7 @@ footer{padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:12px 32px;ju
 @supports(animation-timeline:view()){.p{animation:abre linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes abre{from{clip-path:inset(18% 9% 0 9%)}to{clip-path:inset(0)}}}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}h1,.p{animation:none!important}}
 body{background:#fff;color:#0c0d12}:root{color-scheme:light}p{color:#4b4e5a}h1{font-weight:600;font-stretch:100%;text-transform:none;letter-spacing:-.047em}main{gap:clamp(12px,1.4vw,20px);padding:0 clamp(12px,1.4vw,20px)}.p{border-radius:clamp(18px,2vw,30px)}.p b{text-transform:none;font-stretch:100%;font-size:clamp(32px,4vw,60px)}.p[href="/barberia/"] img{filter:grayscale(1)}:focus-visible{outline-color:#2238d6;outline-offset:3px}
-</style></head><body>
+</style><script src="/medir.js" defer></script></head><body>
 <header><h1>El pedido llega escrito</h1><p>Su cliente escoge lo que quiere, y a usted le llega por WhatsApp, listo para responder. Pruebe el ejemplo de su oficio.</p></header>
 <main>
 <a class="p" href="/comidas/"><img srcset="/comidas/hero-800.webp 800w,/comidas/hero-1200.webp 1200w,/comidas/hero.webp 1500w" sizes="(max-width:700px) 400px,100vw" src="/comidas/hero.webp" alt="Hamburguesa doble con queso derretido" style="object-position:50% 60%" fetchpriority=high><span><b style="font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:-0.005em">Comidas</b><em><strong>Pop.</strong> Pide de la carta con fotos, ve el total o reserva su mesa.</em><u>Probar</u></span></a>
@@ -43,7 +43,7 @@ body{background:#fff;color:#0c0d12}:root{color-scheme:light}p{color:#4b4e5a}h1{f
 <a class="p" href="/muebles/"><img srcset="/cocina-800.webp 800w,/cocina-1200.webp 1200w,/cocina.webp 1600w" sizes="(max-width:700px) 266px,50vw" src="/cocina.webp" alt="Cocina en 3D" style="object-position:50% 50%"><span><b style="font-family:'Hanken Grotesk',sans-serif;font-weight:300;letter-spacing:-0.05em">Muebles</b><em><strong>Minimalista.</strong> Arma el clóset con sus medidas y sale el plano.</em><u>Probar</u></span></a>
 <a class="p" href="/ventanas/"><img srcset="/ventanas/puerta-800.webp 800w,/ventanas/puerta-1200.webp 1200w,/ventanas/puerta.webp 1600w" sizes="(max-width:700px) 266px,50vw" src="/ventanas/puerta.webp" alt="Puerta corrediza en 3D" style="object-position:50% 60%"><span><b style="font-family:'Figtree',sans-serif;font-weight:650;letter-spacing:-0.045em">Ventanas y cortinas</b><em><strong>Cálido.</strong> Mueve el sol y ve cómo entra la luz.</em><u>Probar</u></span></a>
 </main>
-<footer><p>Los negocios de estos ejemplos son inventados.</p><a href="https://pixeltinto.com/">Hechos por Píxel Tinto</a></footer>
+<footer><p>Los negocios de estos ejemplos son inventados.</p><a href="https://pixeltinto.com/">Hechos por Píxel Tinto</a><a href="/privacidad/">Privacidad</a></footer>
 <script>
 // La muestra se abre desde su foto.
 const F=[...document.querySelectorAll('.p')],lim=()=>F.forEach(a=>a.querySelector('img').style.viewTransitionName='');
