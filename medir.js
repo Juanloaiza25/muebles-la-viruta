@@ -1,5 +1,5 @@
 // Cuenta las visitas y los toques en WhatsApp con Google Analytics. Sin ID, no carga nada.
-(()=>{const ID='',TEL='573128110894';
+(()=>{const ID='G-9EYF28XDMC',TEL='573128110894';
 if(!ID||!/(^|\.)pixeltinto\.com$/.test(location.hostname))return;
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('js',new Date());gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
