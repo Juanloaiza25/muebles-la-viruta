@@ -7,13 +7,8 @@
   "redirects": [
     {
       "source": "/",
-      "missing": [
-        {
-          "type": "host",
-          "value": "muebles-la-viruta.vercel.app"
-        }
-      ],
-      "destination": "/juan",
+      "has": [{ "type": "host", "value": "muebles-la-viruta.vercel.app" }],
+      "destination": "/muebles",
       "permanent": false
     }
   ]
